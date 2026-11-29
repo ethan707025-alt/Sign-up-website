@@ -104,12 +104,13 @@ a {
 }
 
 .hero {
+  --hero-min-height: clamp(42rem, 55.5vw, 56rem);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   display: grid;
   align-items: center;
-  min-height: clamp(42rem, 55.5vw, 56rem);
+  min-height: var(--hero-min-height);
   color: var(--cream);
   background: radial-gradient(ellipse at 46% 16%, #20354d, #091626 68%);
 }
@@ -117,7 +118,9 @@ a {
 .scene {
   position: absolute;
   z-index: -1;
-  inset: 0 0 0 20%;
+  inset: 0 0 0 auto;
+  width: 80%;
+  max-width: calc(var(--hero-min-height) * 1036 / 768);
   overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, #000 25%);
 }
@@ -535,6 +538,7 @@ h1 span {
     position: relative;
     inset: auto;
     width: 100%;
+    max-width: none;
     aspect-ratio: 1.4;
     min-height: 15.5rem;
     mask-image: linear-gradient(180deg, transparent, #000 21%);
